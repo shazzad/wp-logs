@@ -62,6 +62,12 @@ class DebugLogViewerTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( '&lt;b&gt;bold&lt;/b&gt; &lt;img src=x&gt; &amp; &quot;quoted&quot; &#039;single&#039;', $data['content'] );
 	}
 
+	public function test_entity_in_a_line_is_shown_as_written() {
+		$data = $this->view( "value was &lt;empty&gt; &amp; null\n" );
+
+		$this->assertStringContainsString( 'value was &amp;lt;empty&amp;gt; &amp;amp; null', $data['content'] );
+	}
+
 	public function test_closing_pre_tag_in_a_line_stays_inside_the_log() {
 		$data = $this->view( "one</pre><p>two</p>\nthree\n" );
 
@@ -76,7 +82,7 @@ class DebugLogViewerTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'first line', $data['content'] );
 		$this->assertStringContainsString( '&lt;i&gt;here&lt;/i&gt;', $data['content'] );
 		$this->assertStringContainsString( 'last line', $data['content'] );
-		$this->assertNotFalse( wp_json_encode( $data ), 'The response must stay encodable as JSON.' );
+		$this->assertTrue( mb_check_encoding( $data['content'], 'UTF-8' ), 'The response must stay encodable as JSON.' );
 	}
 
 	public function test_clear_button_is_still_offered() {

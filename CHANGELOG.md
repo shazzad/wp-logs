@@ -1,3 +1,7 @@
+**#### 2.3.3 2026-11-29**
+
+- [FIXED] The debug log viewer now shows every log line as written. A line that contained HTML tags, such as a logged page fragment or an error message with markup, was displayed as formatted content instead of text, which could hide part of the line or break the viewer's layout.
+
 **#### 2.3.2 2026-11-07**
 
 - [FIXED] On themes that do not load jQuery, such as Twenty Twenty-Five, the debug log viewer threw "jQuery is not defined" on every front-end page for administrators, and the admin bar's WP Debug Log item opened the Logs screen instead of the viewer. The viewer now loads jQuery itself.
