@@ -96,7 +96,9 @@ class DebugLogController extends WP_REST_Controller {
 			return [ 'data' => $data ];
 		}
 
-		$data['content'] = '<pre>' . $content . '</pre>';
+		// The log is text. ENT_SUBSTITUTE keeps a file with broken bytes readable;
+		// esc_html() would return nothing for the whole log.
+		$data['content'] = '<pre>' . htmlspecialchars( $content, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) . '</pre>';
 		$data['footer']  = '<button type="button" class="button button-primary" id="swpl-wp-debug-log-delete-btn">Clear Logs</button>';
 
 		return [ 'data' => $data ];
