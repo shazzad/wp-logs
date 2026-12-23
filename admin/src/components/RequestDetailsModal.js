@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import ReactJsonView from "@microlink/react-json-view";
 import apiFetch from "@wordpress/api-fetch";
 import { Spinner, TabPanel } from "@wordpress/components";
+import { decodeUrl } from "../utils/decodeUrl";
 
 const RequestDetailsModal = ({ requestId, onClose }) => {
   const [requestDetails, setRequestDetails] = useState(null);
@@ -105,7 +106,7 @@ const RequestDetailsModal = ({ requestId, onClose }) => {
                 },
                 {
                   name: "URL",
-                  value: decodeURIComponent(requestDetails.request_url),
+                  value: decodeUrl(requestDetails.request_url),
                 },
                 { name: "Status", value: requestDetails.response_code },
                 { name: "ID", value: requestDetails.id },
