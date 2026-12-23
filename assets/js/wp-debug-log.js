@@ -135,7 +135,8 @@
             content =
               "Server side error occured, please check your server error log.";
           } else if (xhr.responseJSON && xhr.responseJSON.message) {
-            content = xhr.responseJSON.message;
+            // The modal prints HTML; the message is text.
+            content = $("<div>").text(xhr.responseJSON.message).html();
           }
 
           $(document.body).trigger("swpl__modal--header", header);

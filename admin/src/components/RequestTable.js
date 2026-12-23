@@ -1,6 +1,7 @@
 // src/components/RequestTable.js
 import React from "react";
 import { Spinner } from "@wordpress/components";
+import { decodeUrl } from "../utils/decodeUrl";
 
 const RequestTable = ({
   requests,
@@ -95,7 +96,7 @@ const RequestTable = ({
                     checked={selectedLogs.includes(request.id)}
                   />
                 </th>
-                <td>{decodeURIComponent(request.request_url)}</td>
+                <td>{decodeUrl(request.request_url)}</td>
                 <td>
                   <span
                     className={`request__method request__method--${request.request_method.toLowerCase()}`}

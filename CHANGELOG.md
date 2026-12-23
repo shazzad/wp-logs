@@ -1,3 +1,9 @@
+**#### 2.3.4 2026-12-24**
+
+- [FIXED] One logged request whose URL has an incomplete percent escape no longer takes down the whole Requests screen or its details window. This happens with a stray percent sign, such as `?discount=100%`, and with a long encoded URL that was cut at 255 characters. That URL is now shown as it was logged.
+- [FIXED] The debug log viewer now shows an error message from a failed request as plain text.
+- [CHANGED] Updated React Router, which runs the plugin's admin screens.
+
 **#### 2.3.3 2026-11-29**
 
 - [FIXED] The debug log viewer now shows every log line as written. A line that contained HTML tags, such as a logged page fragment or an error message with markup, was displayed as formatted content instead of text, which could hide part of the line or break the viewer's layout.
